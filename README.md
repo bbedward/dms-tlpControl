@@ -54,23 +54,29 @@ TLP Control is a DankMaterialShell (DMS) plugin for laptops running [TLP](https:
 ### Sudo setup
 The plugin needs passwordless sudo for three things:
 
-- The `tlp` binary (force ac/bat/auto, setcharge, fullcharge)
--  `tee` writing to `/sys/firmware/acpi/platform_profile`
--  `tee` writing to `/sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference`
+- The `tlp` binary (force ac/bat/auto, setcharge, fullcharge) — set `tlpBin` in settings to the full path below
+- `tee` writing to `/sys/firmware/acpi/platform_profile`
+- `tee` writing to each `/sys/devices/system/cpu/cpuN/cpufreq/energy_performance_preference` — one rule per CPU, no wildcards, since a sudoers `*` also matches slashes and spaces
 
-Set the following sudo rules:
-
+Set the following sudo rules with `visudo`, using full binary paths (`which tlp tee` — NixOS example shown):
 
 ```text
-    username ALL=(root) NOPASSWD: tlp, \
-                                  tee /sys/firmware/acpi/platform_profile, \
-                                  tee /sys/devices/system/cpu/cpu[0-9]*/cpufreq/energy_performance_preference
+    username ALL=(root) NOPASSWD: /run/current-system/sw/bin/tlp, \
+                                  /run/current-system/sw/bin/tee /sys/firmware/acpi/platform_profile, \
+                                  /run/current-system/sw/bin/tee /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference, \
+                                  /run/current-system/sw/bin/tee /sys/devices/system/cpu/cpu1/cpufreq/energy_performance_preference
+```
+
+Add one `tee` line per CPU - generate them with:
+
+```bash
+for f in /sys/devices/system/cpu/cpu[0-9]*/cpufreq/energy_performance_preference; do echo "                                  /run/current-system/sw/bin/tee $f, \\"; done
 ```
 
 ```bash
-sudo -n tlp-stat -s
-echo balanced       | sudo -n tee /sys/firmware/acpi/platform_profile
-echo balance_power  | sudo -n tee /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference
+sudo -n /run/current-system/sw/bin/tlp-stat -s
+echo balanced       | sudo -n /run/current-system/sw/bin/tee /sys/firmware/acpi/platform_profile
+echo balance_power  | sudo -n /run/current-system/sw/bin/tee /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference
 ```
 
 ## Screenshots
