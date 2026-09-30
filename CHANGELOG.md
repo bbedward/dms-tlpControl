@@ -1,3 +1,9 @@
+## 1.1.0dev 2026-09-30 <code at nfrastack dot com>
+
+   ### Changed
+      - Use BatteryService for pill
+      - Poll slow paths less often
+
 ## 1.0.0 2026-05-03 <code at nfrastack dot com>
 
    ### Added

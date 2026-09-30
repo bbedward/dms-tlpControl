@@ -192,11 +192,10 @@ PluginComponent {
         refreshKick.restart();
     }
 
-    // Periodic refresh thresholds change after a setcharge call without a sysfs notify event
     Timer {
         running: true
         repeat: true
-        interval: 5000
+        interval: 30000
         triggeredOnStart: true
         onTriggered: refreshAll()
     }
@@ -263,6 +262,7 @@ PluginComponent {
     }
 
     function _batteryLevelIcon() {
+        if (typeof BatteryService !== "undefined" && BatteryService.batteryAvailable) return BatteryService.getBatteryIcon();
         const c = primaryCapacity;
         if (c < 0) return "battery_unknown";
         // AC plugged in, actively charging -> charging-bolt battery at the right level
@@ -301,6 +301,11 @@ PluginComponent {
         return primary.powerNow / 1000000.0;
     }
     function _powerText() {
+        if (typeof BatteryService !== "undefined" && BatteryService.batteryAvailable) {
+            const r = BatteryService.formatPowerRate(false);
+            if (r) return r.replace("-", "−").replace("W", " W");
+            return BatteryService.isCharging || BatteryService.batteryLevel >= 100 ? "Full" : "0 W";
+        }
         const w = _powerWatts();
         if (w <= 0) return primaryFull ? "Full" : "0 W";
         const sign = primaryCharging ? "+" : "−";
@@ -318,14 +323,47 @@ PluginComponent {
                 if (acPluggedIn && primaryCharging) return "bolt";
                 if (acPluggedIn) return "power";
                 return _batteryLevelIcon();
-            case "time":       return primaryCharging ? "battery_charging_full" : (acPluggedIn ? "power" : "schedule");
-            case "power":      return primaryCharging ? "bolt" : (acPluggedIn ? "power" : "trending_down");
+            case "time": {
+                if (typeof BatteryService !== "undefined" && BatteryService.batteryAvailable)
+                    return BatteryService.isCharging ? "battery_charging_full" : (BatteryService.isPluggedIn ? "power" : "schedule");
+                return primaryCharging ? "battery_charging_full" : (acPluggedIn ? "power" : "schedule");
+            }
+            case "power": {
+                if (typeof BatteryService !== "undefined" && BatteryService.batteryAvailable)
+                    return BatteryService.isCharging ? "bolt" : (BatteryService.isPluggedIn ? "power" : "trending_down");
+                return primaryCharging ? "bolt" : (acPluggedIn ? "power" : "trending_down");
+            }
             case "health":     return "favorite";
             default:           return "battery_charging_full";
         }
     }
 
     function pillText() {
+        if (typeof BatteryService !== "undefined" && BatteryService.batteryAvailable) {
+            switch (root.currentPillMode) {
+                case "level":
+                    return Math.round(BatteryService.batteryLevel) + "%";
+                case "mode":
+                    return root.tlpMode;
+                case "time": {
+                    if (BatteryService.batteryLevel >= 100) return "Full";
+                    const t = BatteryService.formatTimeRemaining();
+                    if (!t || t === "Unknown") return Math.round(BatteryService.batteryLevel) + "%";
+                    return t + (BatteryService.isCharging ? " to full" : " left");
+                }
+                case "power":
+                    return _powerText();
+                case "health":
+                    return BatteryService.batteryHealth !== "N/A" ? ("Health " + BatteryService.batteryHealth) : "Health ?";
+                case "thresholds":
+                default: {
+                    if (!primary || primaryCapacity < 0) return Math.round(BatteryService.batteryLevel) + "%  ·  ?->?";
+                    const a = primaryStartTh >= 0 ? primaryStartTh : "?";
+                    const b = primaryStopTh  >= 0 ? primaryStopTh  : "?";
+                    return primaryCapacity + "%  ·  " + a + "->" + b;
+                }
+            }
+        }
         if (!primary || primaryCapacity < 0) return "…";
         switch (root.currentPillMode) {
             case "level":
