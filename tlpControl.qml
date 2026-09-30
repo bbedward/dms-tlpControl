@@ -447,45 +447,6 @@ PluginComponent {
     ccWidgetIsToggle: false
     ccDetailHeight: 720
 
-    Component {
-        id: segmentedSelector
-        Row {
-            id: seg
-            // host injects: choices (array), current (string), onPick (function)
-            property var choices: []
-            property string current: ""
-            property var onPick: null
-            spacing: 0
-            Repeater {
-                model: seg.choices
-                delegate: Rectangle {
-                    required property var modelData
-                    required property int index
-                    readonly property bool isCurrent: modelData === seg.current
-                    width: 100
-                    height: 30
-                    radius: 0
-                    color: isCurrent ? Theme.primary : "transparent"
-                    border.width: 1
-                    border.color: isCurrent ? Theme.primary : Theme.outlineMedium
-                    StyledText {
-                        anchors.centerIn: parent
-                        text: modelData
-                        color: parent.isCurrent ? Theme.onPrimary : Theme.surfaceText
-                        font.pixelSize: Theme.fontSizeSmall
-                        font.weight: parent.isCurrent ? Font.Medium : Font.Normal
-                    }
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: if (seg.onPick) seg.onPick(modelData)
-                    }
-                }
-            }
-        }
-    }
-
     // Used by both CC tile and left-click on the bar pill
     Component {
         id: tlpDetailBody
@@ -539,37 +500,12 @@ PluginComponent {
                         font.pixelSize: Theme.fontSizeSmall
                         color: Theme.surfaceVariantText
                     }
-                    Flow {
+                    DankFilterChips {
                         width: parent.width
-                        spacing: 4
-                        Repeater {
-                            model: root.platformProfileChoices
-                            delegate: Rectangle {
-                                required property var modelData
-                                readonly property bool isCurrent: modelData === root.platformProfile
-                                implicitWidth: ppLabel.implicitWidth + 16
-                                width: implicitWidth
-                                height: 28
-                                radius: Theme.cornerRadius
-                                color: isCurrent ? Theme.primary : "transparent"
-                                border.width: 1
-                                border.color: isCurrent ? Theme.primary : Theme.outlineMedium
-                                StyledText {
-                                    id: ppLabel
-                                    anchors.centerIn: parent
-                                    text: parent.modelData
-                                    color: parent.isCurrent ? Theme.onPrimary : Theme.surfaceText
-                                    font.pixelSize: Theme.fontSizeSmall
-                                    font.weight: parent.isCurrent ? Font.Medium : Font.Normal
-                                }
-                                MouseArea {
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.setPlatformProfile(parent.modelData)
-                                }
-                            }
-                        }
+                        model: root.platformProfileChoices
+                        currentIndex: root.platformProfileChoices.indexOf(root.platformProfile)
+                        showCheck: false
+                        onSelectionChanged: index => root.setPlatformProfile(root.platformProfileChoices[index])
                     }
                 }
 
@@ -591,37 +527,12 @@ PluginComponent {
                         wrapMode: Text.WordWrap
                         width: parent.width
                     }
-                    Flow {
+                    DankFilterChips {
                         width: parent.width
-                        spacing: 4
-                        Repeater {
-                            model: root.eppChoices
-                            delegate: Rectangle {
-                                required property var modelData
-                                readonly property bool isCurrent: modelData === root.epp
-                                implicitWidth: eppLabel.implicitWidth + 16
-                                width: implicitWidth
-                                height: 28
-                                radius: Theme.cornerRadius
-                                color: isCurrent ? Theme.primary : "transparent"
-                                border.width: 1
-                                border.color: isCurrent ? Theme.primary : Theme.outlineMedium
-                                StyledText {
-                                    id: eppLabel
-                                    anchors.centerIn: parent
-                                    text: parent.modelData
-                                    color: parent.isCurrent ? Theme.onPrimary : Theme.surfaceText
-                                    font.pixelSize: Theme.fontSizeSmall
-                                    font.weight: parent.isCurrent ? Font.Medium : Font.Normal
-                                }
-                                MouseArea {
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.setEPP(parent.modelData)
-                                }
-                            }
-                        }
+                        model: root.eppChoices
+                        currentIndex: root.eppChoices.indexOf(root.epp)
+                        showCheck: false
+                        onSelectionChanged: index => root.setEPP(root.eppChoices[index])
                     }
                 }
 

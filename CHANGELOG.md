@@ -3,6 +3,7 @@
    ### Changed
       - Use BatteryService for pill
       - Poll slow paths less often
+      - Use dms providded ui components
 
 ## 1.0.0 2026-05-03 <code at nfrastack dot com>
 

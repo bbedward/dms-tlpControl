@@ -85,7 +85,6 @@ PluginSettings {
         }
     }
 
-    //Bar pill cycle modes
     readonly property var allPillModes: ["level", "thresholds", "mode", "time", "power", "health"]
     readonly property var pillModeMeta: ({
         "level":      { label: "Battery level",       desc: "e.g. \"42%\" with a dynamic battery icon" },
@@ -143,7 +142,6 @@ PluginSettings {
             width: parent.width
         }
 
-        // First show enabled modes in saved order, then disabled modes appended
         Repeater {
             model: {
                 const enabled = root._enabled();
@@ -168,16 +166,15 @@ PluginSettings {
                     anchors.margins: Theme.spacingS
                     spacing: Theme.spacingS
 
-                    // Up/down arrows (only when enabled)
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 0
+                        spacing: Theme.spacingXS
                         Rectangle {
-                            width: 24; height: 16
+                            width: Theme.iconSize; height: Theme.iconSizeSmall
                             color: upArea.containsMouse ? Theme.surfaceContainerHigh : "transparent"
-                            radius: 2
+                            radius: Theme.cornerRadius
                             opacity: parent.parent.parent.isOn && parent.parent.parent.enabledIdx > 0 ? 1.0 : 0.3
-                            DankIcon { anchors.centerIn: parent; name: "keyboard_arrow_up"; size: 14; color: Theme.surfaceText }
+                            DankIcon { anchors.centerIn: parent; name: "keyboard_arrow_up"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
                             MouseArea {
                                 id: upArea
                                 anchors.fill: parent
@@ -188,12 +185,12 @@ PluginSettings {
                             }
                         }
                         Rectangle {
-                            width: 24; height: 16
+                            width: Theme.iconSize; height: Theme.iconSizeSmall
                             color: downArea.containsMouse ? Theme.surfaceContainerHigh : "transparent"
-                            radius: 2
+                            radius: Theme.cornerRadius
                             opacity: parent.parent.parent.isOn && parent.parent.parent.enabledIdx >= 0
                                 && parent.parent.parent.enabledIdx < root._enabled().length - 1 ? 1.0 : 0.3
-                            DankIcon { anchors.centerIn: parent; name: "keyboard_arrow_down"; size: 14; color: Theme.surfaceText }
+                            DankIcon { anchors.centerIn: parent; name: "keyboard_arrow_down"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
                             MouseArea {
                                 id: downArea
                                 anchors.fill: parent
@@ -207,7 +204,7 @@ PluginSettings {
 
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
-                        width: parent.width - 24 - 60 - Theme.spacingS * 3
+                        width: parent.width - Theme.iconSize - 60 - Theme.spacingS * 3
                         StyledText {
                             text: parent.parent.parent.meta.label
                                 + (parent.parent.parent.isOn ? "  (#" + (parent.parent.parent.enabledIdx + 1) + ")" : "")
