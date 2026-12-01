@@ -1,3 +1,9 @@
+## 1.1.1 2026-12-01 <code at nfrastack dot com>
+
+   ### Changed
+      - migrate dank widgets to d widgets for dms 2.2 compatibility
+      - use starticon instead of deprecated lefticon on sliders
+
 ## 1.1.0 2026-09-30 <code at nfrastack dot com>
 
    ### Changed
