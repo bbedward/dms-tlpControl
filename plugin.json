@@ -3,6 +3,7 @@
     "name": "TLP Control",
     "description": "Battery health monitor + TLP charge threshold / mode controls.",
     "version": "1.1.0",
+    "requires_dms": ">=2.0.0",
     "author": "nfrastack",
     "icon": "battery_charging_full",
     "component": "./tlpControl.qml",

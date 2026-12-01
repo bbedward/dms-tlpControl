@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -392,7 +393,7 @@ PluginComponent {
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: root.pillIcon()
                 size: root.iconSize
                 color: Theme.surfaceText
@@ -409,7 +410,7 @@ PluginComponent {
     verticalBarPill: Component {
         Column {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: root.pillIcon()
                 size: root.iconSize
                 color: Theme.surfaceText
@@ -461,21 +462,21 @@ PluginComponent {
                 Flow {
                     width: parent.width
                     spacing: Theme.spacingS
-                    DankButton {
+                    DButton {
                         text: "Force AC"
                         iconName: "power"
                         buttonHeight: 32
                         horizontalPadding: Theme.spacingM
                         onClicked: root.forceMode("ac")
                     }
-                    DankButton {
+                    DButton {
                         text: "Force BAT"
                         iconName: "battery_full"
                         buttonHeight: 32
                         horizontalPadding: Theme.spacingM
                         onClicked: root.forceMode("bat")
                     }
-                    DankButton {
+                    DButton {
                         text: "Auto"
                         iconName: "autorenew"
                         buttonHeight: 32
@@ -500,7 +501,7 @@ PluginComponent {
                         font.pixelSize: Theme.fontSizeSmall
                         color: Theme.surfaceVariantText
                     }
-                    DankFilterChips {
+                    DFilterChips {
                         width: parent.width
                         model: root.platformProfileChoices
                         currentIndex: root.platformProfileChoices.indexOf(root.platformProfile)
@@ -527,7 +528,7 @@ PluginComponent {
                         wrapMode: Text.WordWrap
                         width: parent.width
                     }
-                    DankFilterChips {
+                    DFilterChips {
                         width: parent.width
                         model: root.eppChoices
                         currentIndex: root.eppChoices.indexOf(root.epp)
@@ -578,7 +579,7 @@ PluginComponent {
                             property int editStop:  modelData.stopTh  >= 0 ? modelData.stopTh  : 80
 
                             StyledText { text: "Start charging at"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
-                            DankSlider {
+                            DSlider {
                                 width: parent.width
                                 value: parent.editStart
                                 minimum: 0
@@ -589,7 +590,7 @@ PluginComponent {
                                 onSliderDragFinished: v => parent.editStart = v
                             }
                             StyledText { text: "Stop charging at"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
-                            DankSlider {
+                            DSlider {
                                 width: parent.width
                                 value: parent.editStop
                                 minimum: 5
@@ -601,7 +602,7 @@ PluginComponent {
                             }
                             Row {
                                 spacing: Theme.spacingS
-                                DankButton {
+                                DButton {
                                     text: "Apply"
                                     iconName: "save"
                                     buttonHeight: 30
@@ -609,7 +610,7 @@ PluginComponent {
                                     enabled: parent.parent.editStart < parent.parent.editStop
                                     onClicked: root.setCharge(parent.parent.editStart, parent.parent.editStop, modelData.name)
                                 }
-                                DankButton {
+                                DButton {
                                     text: "Full charge once"
                                     iconName: "bolt"
                                     buttonHeight: 30

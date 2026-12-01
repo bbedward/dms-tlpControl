@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -58,7 +59,7 @@ PluginSettings {
             wrapMode: Text.WordWrap
             width: parent.width
         }
-        DankTextField {
+        DTextField {
             width: parent.width
             text: pluginData.sudoCmd ?? "sudo"
             placeholderText: "sudo"
@@ -77,7 +78,7 @@ PluginSettings {
             wrapMode: Text.WordWrap
             width: parent.width
         }
-        DankTextField {
+        DTextField {
             width: parent.width
             text: pluginData.tlpBin ?? "tlp"
             placeholderText: "tlp"
@@ -174,7 +175,7 @@ PluginSettings {
                             color: upArea.containsMouse ? Theme.surfaceContainerHigh : "transparent"
                             radius: Theme.cornerRadius
                             opacity: parent.parent.parent.isOn && parent.parent.parent.enabledIdx > 0 ? 1.0 : 0.3
-                            DankIcon { anchors.centerIn: parent; name: "keyboard_arrow_up"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
+                            DIcon { anchors.centerIn: parent; name: "keyboard_arrow_up"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
                             MouseArea {
                                 id: upArea
                                 anchors.fill: parent
@@ -190,7 +191,7 @@ PluginSettings {
                             radius: Theme.cornerRadius
                             opacity: parent.parent.parent.isOn && parent.parent.parent.enabledIdx >= 0
                                 && parent.parent.parent.enabledIdx < root._enabled().length - 1 ? 1.0 : 0.3
-                            DankIcon { anchors.centerIn: parent; name: "keyboard_arrow_down"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
+                            DIcon { anchors.centerIn: parent; name: "keyboard_arrow_down"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
                             MouseArea {
                                 id: downArea
                                 anchors.fill: parent
@@ -221,7 +222,7 @@ PluginSettings {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         anchors.verticalCenter: parent.verticalCenter
                         hideText: true
                         checked: parent.parent.isOn
@@ -235,7 +236,7 @@ PluginSettings {
         }
     }
 
-    DankToggle {
+    DToggle {
         width: parent.width
         text: "Verbose log"
         description: "Print sudo invocations + battery detection to journalctl --user -t dms"
